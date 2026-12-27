@@ -1,2 +1,5 @@
 __pycache__/
 .claude/
+# L10 ist kommerziell lizenziert und darf nicht veroeffentlicht werden
+docs/schrift-lokal/
+*.otf

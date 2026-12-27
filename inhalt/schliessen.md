@@ -38,10 +38,22 @@ Beginne wenn möglich schon vor Ladenschluss mit Auffüllen. Wird nicht alles fe
 - [ ] Tor zum Mitgliederladen und alle Türen schliessen
 - [ ] Schlüssel wie vereinbart versorgen
 
-## Zusätzlich je Wochentag
-| Tag | Aufgabe |
-|---|---|
-| Dienstag | Altpapiertonne nach vorne stellen, Karton im Gang bereitstellen |
-| Donnerstag | Ganze schwarze Ablage putzen, auch hinter und unter Kistli und Ordnern |
-| Freitag | Alles für den Samstag auffüllen: Pastasäcke heraufholen, Bins und Flüssigkeiten füllen, Gewürzgläser bereitstellen |
-| Samstag | Alle Gefässe putzen, hinter allen Tonnen putzen, Boden feucht aufnehmen, Kaffeemaschine gründlich reinigen, Heizung im Winter auf Stufe 1 |
+## Nur am Dienstag
+- [ ] Altpapiertonne nach vorne stellen
+- [ ] Karton im Gang bereitstellen
+
+## Nur am Donnerstag
+- [ ] Ganze schwarze Ablage putzen, auch hinter und unter Kistli und Ordnern
+
+## Nur am Freitag
+- [ ] Alles für den Samstag auffüllen
+- [ ] Pastasäcke heraufholen
+- [ ] Bins und Flüssigkeiten auffüllen
+- [ ] Gewürzgläser bereitstellen
+
+## Nur am Samstag
+- [ ] Alle Gefässe putzen
+- [ ] Hinter allen Tonnen putzen
+- [ ] Boden feucht aufnehmen
+- [ ] Kaffeemaschine gründlich reinigen
+- [ ] Im Winter: Heizung auf Stufe 1

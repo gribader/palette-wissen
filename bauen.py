@@ -14,6 +14,8 @@ BEREICHE = [
     ("Geräte und Systeme", ["geraete", "systeme"]),
     ("Team", ["neu"]),
 ]
+FARBE = {"Tagesablauf": "koralle", "Schichten": "flieder", "Kasse": "blau", "Waren": "mint",
+         "Hygiene": "nacht", "Geräte und Systeme": "russ", "Team": "beere"}
 HINWEIS = {"info": "Hinweis", "warnung": "Achtung", "pruefen": "Vom Team zu prüfen"}
 # Der Bau bricht ab, wenn etwas davon im Inhalt steht.
 VERBOTEN = {
@@ -42,7 +44,21 @@ def zellen(z):
     return [c.strip() for c in z.strip().strip("|").split("|")]
 
 
+TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
+
+
 def umwandeln(text):
+    """Abschnitte «Nur am <Wochentag>» werden ausgezeichnet, damit das Skript den heutigen zeigen kann."""
+    teile = re.split(r"(?m)^(?=## )", text)
+    aus = []
+    for t in teile:
+        m = re.match(r"## Nur am (\w+)", t)
+        h = abschnitt(t)
+        aus.append(f'<section data-wochentag="{TAGE.index(m[1])}">{h}</section>' if m else h)
+    return "\n".join(aus)
+
+
+def abschnitt(text):
     aus, z, i = [], text.split("\n"), 0
     while i < len(z):
         s = z[i].strip()
@@ -90,7 +106,8 @@ def navigation(aktiv):
         punkte = "".join(
             f'<li><a href="{s}.html"{" aria-current=page" if s == aktiv else ""}>{html.escape(SEITEN[s]["titel"])}</a></li>'
             for s in seiten)
-        teile.append(f"<h2>{bereich}</h2><ul>{punkte}</ul>")
+        offen = " open" if aktiv in seiten or not aktiv else ""
+        teile.append(f'<details class="{FARBE[bereich]}"{offen}><summary>{bereich}</summary><ul>{punkte}</ul></details>')
     return "".join(teile)
 
 
@@ -103,16 +120,18 @@ def rahmen(titel, inhalt, aktiv=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{html.escape(kopf)}</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body data-seite="{aktiv or 'index'}">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header>
-<a class="name" href="index.html">{NAME}</a>
+<a class="name" href="index.html"><span class="smiley" aria-hidden="true"></span>{NAME}</a>
 <div class="suche"><input id="suche" type="search" placeholder="Suchen" aria-label="Suchen" autocomplete="off"><div id="treffer" aria-live="polite" hidden></div></div>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
 </header>
-<div class="layout">
+<div class="{'layout' if aktiv else 'start'}">
 <nav id="nav" aria-label="Themen">{navigation(aktiv)}</nav>
 <main id="inhalt">{inhalt}</main>
 </div>
@@ -146,8 +165,9 @@ if fehler:
 ZIEL.mkdir(exist_ok=True)
 index = []
 for s, d in SEITEN.items():
-    reset = '<button id="reset" type="button">Alle Haken entfernen</button>' if "- [ ]" in d["text"] else ""
-    h = f'<h1>{html.escape(d["titel"])}</h1><p class="kurz">{html.escape(d["kurz"])}</p>{reset}{umwandeln(d["text"])}'
+    bereich = next(b for b, l in BEREICHE if s in l)
+    fort = '<div class="stand"><span id="zahl" aria-live="polite"></span><progress id="balken" value="0" max="1" aria-label="Fortschritt"></progress><button id="reset" type="button">Zurücksetzen</button></div>' if "- [ ]" in d["text"] else ""
+    h = f'<div class="kopf {FARBE[bereich]}"><p>{bereich}</p><h1>{html.escape(d["titel"])}</h1><p class="kurz">{html.escape(d["kurz"])}</p></div>{fort}{umwandeln(d["text"])}'
     (ZIEL / f"{s}.html").write_text(rahmen(d["titel"], h, s), encoding="utf-8")
     for teil in re.split(r"(?m)^## ", "\n" + d["text"]):
         erste, _, rest = teil.partition("\n")
@@ -158,13 +178,22 @@ for s, d in SEITEN.items():
             index.append({"u": f"{s}.html" + (f"#{slug(erste)}" if erste else ""),
                           "t": d["titel"], "a": erste, "x": roh})
 
-start = f'<h1>{NAME}</h1><p class="kurz">So läuft der Laden: Checklisten und Anleitungen für das Team der Palette.</p>'
-start += '<p class="direkt"><a href="oeffnen.html">Laden öffnen</a><a href="schliessen.html">Laden schliessen</a><a href="hygiene.html#schaedlinge-entdeckt">Schädlinge entdeckt</a><a href="geraete.html#wasser-laeuft-aus-oder-das-geraet-piepst-dauernd">Wasser läuft aus</a></p>'
-for bereich, seiten in BEREICHE:
-    start += f"<h2>{bereich}</h2><dl>" + "".join(
-        f'<dt><a href="{s}.html">{html.escape(SEITEN[s]["titel"])}</a></dt><dd>{html.escape(SEITEN[s]["kurz"])}</dd>' for s in seiten) + "</dl>"
+def kachel(s, farbe):
+    return f'<a class="kachel {farbe}" href="{s}.html"><strong>{html.escape(SEITEN[s]["titel"])}</strong><span>{html.escape(SEITEN[s]["kurz"])}</span></a>'
+
+
+start = '<h1 class="leise">Palette Wissen</h1><div class="gross">'
+start += kachel("oeffnen", "koralle") + kachel("betrieb", "koralle") + kachel("schliessen", "koralle") + "</div>"
+start += '''<section class="hilfe"><h2>Sofort Hilfe</h2><ul>
+<li><a href="geraete.html#wasser-laeuft-aus-oder-das-geraet-piepst-dauernd">Wasser läuft aus</a></li>
+<li><a href="hygiene.html#schaedlinge-entdeckt">Schädlinge entdeckt</a></li>
+<li><a href="kasse.html#wenn-etwas-nicht-klappt">Kasse klappt nicht</a></li></ul></section>'''
+start += '<div class="themen">' + "".join(
+    f'<section class="{FARBE[b]}"><h2>{b}</h2><ul>' + "".join(
+        f'<li><a href="{s}.html">{html.escape(SEITEN[s]["titel"])}</a></li>' for s in l) + "</ul></section>"
+    for b, l in BEREICHE[1:]) + "</div>"
 (ZIEL / "index.html").write_text(rahmen(NAME, start), encoding="utf-8")
 (ZIEL / "suchindex.js").write_text("const INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
-for f in ("stil.css", "skript.js"):
-    (ZIEL / f).write_text((ROOT / "vorlage" / f).read_text(encoding="utf-8"), encoding="utf-8")
+for f in ("stil.css", "skript.js", "smiley.svg", "samen.svg", "atkinson-next.woff2", "atkinson-next-OFL.txt"):
+    (ZIEL / f).write_bytes((ROOT / "vorlage" / f).read_bytes())
 print(f"{len(SEITEN) + 1} Seiten gebaut: {ZIEL / 'index.html'}")
