@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bestellungen – Palette Wissen</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-seite="bestellungen">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+<a class="name" href="index.html">Palette Wissen</a>
+<div class="suche"><input id="suche" type="search" placeholder="Suchen" aria-label="Suchen" autocomplete="off"><div id="treffer" aria-live="polite" hidden></div></div>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
+</header>
+<div class="layout">
+<nav id="nav" aria-label="Themen"><h2>Tagesablauf</h2><ul><li><a href="oeffnen.html">Laden öffnen</a></li><li><a href="betrieb.html">Während des Betriebs</a></li><li><a href="schliessen.html">Laden schliessen</a></li></ul><h2>Schichten</h2><ul><li><a href="schichten.html">Schichten und Arbeitsplan</a></li><li><a href="a-plus.html">Aufgaben der A+ Schicht</a></li></ul><h2>Kasse</h2><ul><li><a href="kasse.html">Kasse bedienen</a></li><li><a href="rabatte.html">Abo, Gutscheine und Depot</a></li><li><a href="kassierfehler.html">Falsch kassiert</a></li></ul><h2>Waren</h2><ul><li><a href="warenannahme.html">Waren annehmen</a></li><li><a href="bestellungen.html" aria-current=page>Bestellungen</a></li><li><a href="abholungen.html">Abholen, entsorgen, retournieren</a></li></ul><h2>Hygiene</h2><ul><li><a href="hygiene.html">Hygiene und Schädlinge</a></li><li><a href="putzplan.html">Putzplan</a></li><li><a href="haltbarkeit.html">MHD und Verbrauchsdatum</a></li></ul><h2>Geräte und Systeme</h2><ul><li><a href="geraete.html">Geräte bedienen</a></li><li><a href="systeme.html">Digitale Werkzeuge</a></li></ul><h2>Team</h2><ul><li><a href="neu.html">Neu im Team</a></li></ul></nav>
+<main id="inhalt"><h1>Bestellungen</h1><p class="kurz">Ablauf für die Bestellverantwortlichen.</p><aside class="info"><strong>Hinweis</strong><p>Hinweise zu einzelnen Lieferanten, Zugangsdaten, Kontakte und Preise stehen nur in den internen Bestelldokumenten.</p></aside>
+<h2 id="ablauf">Ablauf</h2>
+<ol><li>In Airtable prüfen, was neu angenommen wurde (Ansicht «Kernteam»).</li><li>Neue Ware in Loyverse übertragen und danach «Eintrag Kassensystem» markieren. <strong>Immer vor dem Bestellen, sonst stimmt der Lagerbestand nicht.</strong></li><li>Mails und Slack auf Hinweise zu Bestellungen prüfen.</li><li>In Loyverse den Bestand prüfen. Bei Bestand 0 klären, ob das Produkt noch geführt wird.</li><li>Bestellung in Airtable eintragen.</li><li>Per Shop oder Mail bestellen. Betreff: «Palette / Bestellung JJJJMMTT».</li><li><a href="abholungen.html">Abholung und Retouren</a> organisieren.</li><li>Übergabenotiz mit Datum für die nächste Person schreiben.</li></ol>
+<p>Bestellungen für den Eigenverbrauch des Ladens in der internen Liste eintragen.</p>
+<h2 id="was-automatisch-laeuft">Was automatisch läuft</h2>
+<p>Zapier überträgt Bestellungen in die Warenannahme, legt Rechnungen ab, meldet fehlerhafte Lieferungen und benachrichtigt Abo-Mitglieder über eingetroffene Bestellungen.</p></main>
+</div>
+<script src="suchindex.js"></script>
+<script src="skript.js"></script>
+</body>
+</html>
