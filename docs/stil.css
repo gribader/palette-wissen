@@ -5,7 +5,7 @@
 .mint { --f:#9bc5bc; --t:#1d1d1b; } .nacht { --f:#2e334d; --t:#fff; } .russ { --f:#d9d4c7; --t:#1d1d1b; } .beere { --f:#a2525a; --t:#fff; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-html { scroll-padding-top:8.5rem; }
+html { scroll-padding-top:5.5rem; }
 body { margin:0; background:var(--bg); color:var(--text); font:400 1.125rem/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif; }
 a { color:inherit; text-decoration-thickness:1px; text-underline-offset:.2em; }
 a:hover { text-decoration-thickness:2px; }
@@ -45,10 +45,6 @@ main { padding:2rem 0 5rem; }
 h1 { margin:.5rem 0 .4rem; font-size:clamp(1.9rem,5vw,3rem); line-height:1.08; letter-spacing:.03em; text-transform:uppercase; overflow-wrap:break-word; text-wrap:balance; }
 main h2 { margin:2.6rem 0 .5rem; font-size:1.45rem; line-height:1.25; }
 li { margin:.35rem 0; }
-.stand { position:sticky; top:4.5rem; z-index:2; display:flex; align-items:center; gap:1rem; padding:.7rem 0; background:var(--bg); border-bottom:2px solid var(--linie); }
-#zahl { min-width:10.5rem; font-weight:500; font-variant-numeric:tabular-nums; }
-progress { flex:1; min-width:3rem; height:.8rem; appearance:none; border:2px solid var(--linie); background:none; }
-progress::-webkit-progress-bar { background:none; } progress::-webkit-progress-value { background:var(--linie); } progress::-moz-progress-bar { background:var(--linie); }
 .check { list-style:none; padding:0; border-top:1px solid var(--fein); }
 .check li { margin:0; border-bottom:1px solid var(--fein); }
 .check label { display:flex; gap:1rem; padding:.75rem 0; cursor:pointer; }
@@ -89,12 +85,12 @@ main .hilfe h2 { margin:0; font-size:1.25rem; }
 .themen li { margin:0; }
 .themen a { display:block; padding:.4rem 0; }
 @media (max-width:860px) {
-  html { scroll-padding-top:12rem; }
+  html { scroll-padding-top:9rem; }
   header { flex-wrap:wrap; gap:.6rem 1rem; padding:.6rem 1rem; } .name { flex:1; letter-spacing:.09em; } .suche { order:3; flex:1 0 100%; max-width:none; }
   .layout { display:block; padding:0 1rem; } .start { padding:0 1rem; } #menu { display:block; }
   nav, .start nav { display:none; position:static; max-height:none; padding:1rem 0; } nav.offen, .start nav.offen { display:block; } nav a { padding:.55rem 0; }
-  main { padding-top:1rem; } .stand { flex-wrap:wrap; gap:.4rem 1rem; justify-content:space-between; } .stand progress { order:3; flex:1 0 100%; } .kopf { margin:0 -1rem; padding:1.3rem 1rem; } .stand { top:7.9rem; } #zahl { min-width:9.5rem; }
+  main { padding-top:1rem; } .kopf { margin:0 -1rem; padding:1.3rem 1rem; }
   .gross, .themen { grid-template-columns:1fr; gap:.7rem; } .kachel { aspect-ratio:auto; min-height:8rem; gap:1rem; padding:1.2rem; } .themen section { min-height:0; padding:1.2rem; }
   .hilfe { margin:.7rem 0; padding:1.2rem; } .hilfe::after { flex-basis:100%; height:3rem; margin:0 -1.2rem -1.2rem; }
 }
-@media print { header, nav, .stand, .hilfe { display:none; } .layout { display:block; } .check li, tr, aside { break-inside:avoid; } }
+@media print { header, nav, .hilfe { display:none; } .layout { display:block; } .check li, tr, aside { break-inside:avoid; } }

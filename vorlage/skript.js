@@ -19,27 +19,17 @@ if (heute.length) {
   const b = document.createElement("button");
   b.type = "button";
   b.textContent = "Andere Wochentage zeigen";
-  b.addEventListener("click", () => { andere.forEach((g) => { g.hidden = false; }); b.remove(); zaehlen(); });
+  b.addEventListener("click", () => { andere.forEach((g) => { g.hidden = false; }); b.remove(); });
   gruppen.at(-1).after(b);
 }
-const zaehlen = () => {
-  if (!$("#zahl")) return;
-  const da = felder.filter((f) => !f.closest("[hidden]")), fertig = da.filter((f) => f.checked).length;
-  $("#zahl").textContent = fertig === da.length ? "Alles erledigt" : `${fertig} von ${da.length} erledigt`;
-  $("#balken").max = da.length;
-  $("#balken").value = fertig;
-};
 let stand = {};
 try { stand = JSON.parse(localStorage.getItem(schluessel)) || {}; } catch {}
 if (stand.tag !== tag) stand = { tag, haken: [] };
 const sichern = () => {
   stand.haken = felder.filter((f) => f.checked).map(text);
   try { localStorage.setItem(schluessel, JSON.stringify(stand)); } catch {}
-  zaehlen();
 };
 felder.forEach((f) => { f.checked = stand.haken.includes(text(f)); f.addEventListener("change", sichern); });
-zaehlen();
-$("#reset")?.addEventListener("click", () => { felder.forEach((f) => { f.checked = false; }); sichern(); });
 
 const norm = (s) => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
 const feld = $("#suche"), box = $("#treffer");

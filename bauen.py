@@ -166,8 +166,7 @@ ZIEL.mkdir(exist_ok=True)
 index = []
 for s, d in SEITEN.items():
     bereich = next(b for b, l in BEREICHE if s in l)
-    fort = '<div class="stand"><span id="zahl" aria-live="polite"></span><progress id="balken" value="0" max="1" aria-label="Fortschritt"></progress><button id="reset" type="button">Zurücksetzen</button></div>' if "- [ ]" in d["text"] else ""
-    h = f'<div class="kopf {FARBE[bereich]}"><p>{bereich}</p><h1>{html.escape(d["titel"])}</h1><p class="kurz">{html.escape(d["kurz"])}</p></div>{fort}{umwandeln(d["text"])}'
+    h = f'<div class="kopf {FARBE[bereich]}"><p>{bereich}</p><h1>{html.escape(d["titel"])}</h1><p class="kurz">{html.escape(d["kurz"])}</p></div>{umwandeln(d["text"])}'
     (ZIEL / f"{s}.html").write_text(rahmen(d["titel"], h, s), encoding="utf-8")
     for teil in re.split(r"(?m)^## ", "\n" + d["text"]):
         erste, _, rest = teil.partition("\n")
